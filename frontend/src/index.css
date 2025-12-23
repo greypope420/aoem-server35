@@ -1,0 +1,706 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: oklch(100% 0 0);
+    --foreground: oklch(15% 0 0);
+    --card: oklch(100% 0 0);
+    --card-foreground: oklch(15% 0 0);
+    --popover: oklch(100% 0 0);
+    --popover-foreground: oklch(15% 0 0);
+    --primary: oklch(55% 0.25 285);
+    --primary-foreground: oklch(100% 0 0);
+    --secondary: oklch(92% 0.02 285);
+    --secondary-foreground: oklch(15% 0 0);
+    --muted: oklch(92% 0.02 285);
+    --muted-foreground: oklch(45% 0.02 285);
+    --accent: oklch(92% 0.02 285);
+    --accent-foreground: oklch(15% 0 0);
+    --destructive: oklch(55% 0.22 25);
+    --destructive-foreground: oklch(100% 0 0);
+    --border: oklch(88% 0.02 285);
+    --input: oklch(88% 0.02 285);
+    --ring: oklch(55% 0.25 285);
+    --radius: 0.5rem;
+    --chart-1: oklch(60% 0.25 285);
+    --chart-2: oklch(70% 0.20 320);
+    --chart-3: oklch(65% 0.22 250);
+    --chart-4: oklch(75% 0.18 200);
+    --chart-5: oklch(55% 0.28 300);
+  }
+
+  .dark {
+    --background: oklch(15% 0.02 285);
+    --foreground: oklch(98% 0 0);
+    --card: oklch(18% 0.02 285);
+    --card-foreground: oklch(98% 0 0);
+    --popover: oklch(18% 0.02 285);
+    --popover-foreground: oklch(98% 0 0);
+    --primary: oklch(65% 0.25 285);
+    --primary-foreground: oklch(15% 0 0);
+    --secondary: oklch(25% 0.04 285);
+    --secondary-foreground: oklch(98% 0 0);
+    --muted: oklch(25% 0.04 285);
+    --muted-foreground: oklch(65% 0.04 285);
+    --accent: oklch(25% 0.04 285);
+    --accent-foreground: oklch(98% 0 0);
+    --destructive: oklch(55% 0.22 25);
+    --destructive-foreground: oklch(98% 0 0);
+    --border: oklch(25% 0.04 285);
+    --input: oklch(25% 0.04 285);
+    --ring: oklch(65% 0.25 285);
+    --chart-1: oklch(65% 0.25 285);
+    --chart-2: oklch(75% 0.20 320);
+    --chart-3: oklch(70% 0.22 250);
+    --chart-4: oklch(80% 0.18 200);
+    --chart-5: oklch(60% 0.28 300);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* ============================================
+   COMPREHENSIVE OPACITY REMOVAL - ALL TRANSPARENCY ELIMINATED
+   All UI elements have fully opaque, high-contrast backgrounds
+   with clear borders in both light and dark modes
+   ============================================ */
+
+/* ============================================
+   GLOBAL BACKDROP FILTER REMOVAL
+   ============================================ */
+
+* {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* ============================================
+   HEADER - FULLY OPAQUE
+   ============================================ */
+
+header {
+  background-color: hsl(var(--card)) !important;
+  opacity: 1 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-bottom: 2px solid hsl(var(--border)) !important;
+}
+
+/* ============================================
+   DIALOG & MODAL OVERLAYS - FULLY OPAQUE
+   ============================================ */
+
+[data-radix-dialog-overlay],
+[data-radix-alert-dialog-overlay],
+[data-radix-sheet-overlay],
+[role="dialog"] ~ [data-radix-portal] > div:first-child,
+.dialog-overlay,
+.modal-overlay {
+  background-color: rgba(0, 0, 0, 0.95) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  opacity: 1 !important;
+}
+
+[data-radix-dialog-content],
+[data-radix-alert-dialog-content],
+[data-radix-sheet-content],
+[role="dialog"],
+[role="alertdialog"] {
+  background-color: hsl(var(--card)) !important;
+  opacity: 1 !important;
+  border: 2px solid hsl(var(--border)) !important;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* ============================================
+   DROPDOWN & POPOVER - FULLY OPAQUE
+   ============================================ */
+
+[role="menu"],
+[data-radix-collection-item],
+[data-radix-dropdown-menu-content],
+[data-radix-context-menu-content],
+[data-radix-menubar-content] {
+  background-color: hsl(var(--popover)) !important;
+  opacity: 1 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 2px solid hsl(var(--border)) !important;
+}
+
+[data-radix-select-viewport],
+[data-radix-select-content],
+[data-radix-select-trigger] {
+  background-color: hsl(var(--popover)) !important;
+  opacity: 1 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 2px solid hsl(var(--border)) !important;
+}
+
+[data-radix-popper-content-wrapper] {
+  z-index: 50;
+}
+
+[data-radix-popper-content-wrapper] > div,
+[data-radix-hover-card-content],
+[data-radix-tooltip-content],
+[data-radix-popover-content] {
+  background-color: hsl(var(--popover)) !important;
+  opacity: 1 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 2px solid hsl(var(--border)) !important;
+}
+
+/* ============================================
+   INPUT FIELDS - FULLY OPAQUE WITH BORDERS
+   ============================================ */
+
+input[type="text"],
+input[type="number"],
+input[type="email"],
+input[type="password"],
+input[type="search"],
+input[type="tel"],
+input[type="url"],
+input[type="date"],
+input[type="time"],
+input[type="datetime-local"],
+input[type="month"],
+input[type="week"],
+input[type="file"],
+textarea,
+select,
+input,
+.input {
+  background-color: hsl(var(--background)) !important;
+  color: hsl(var(--foreground)) !important;
+  border: 2px solid hsl(var(--border)) !important;
+  opacity: 1 !important;
+}
+
+input:disabled,
+textarea:disabled,
+select:disabled {
+  opacity: 0.6 !important;
+  background-color: hsl(var(--muted)) !important;
+  border: 2px solid hsl(var(--border)) !important;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  background-color: hsl(var(--background)) !important;
+  opacity: 1 !important;
+  border: 2px solid hsl(var(--ring)) !important;
+  outline: none !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: hsl(var(--muted-foreground)) !important;
+  opacity: 0.7 !important;
+}
+
+.dark input::placeholder,
+.dark textarea::placeholder {
+  color: hsl(var(--muted-foreground)) !important;
+  opacity: 0.6 !important;
+}
+
+/* ============================================
+   REACT QUILL EDITOR - FULLY OPAQUE
+   ============================================ */
+
+.ql-toolbar,
+.ql-toolbar.ql-snow {
+  background-color: hsl(var(--card)) !important;
+  border: 2px solid hsl(var(--border)) !important;
+  opacity: 1 !important;
+}
+
+.ql-container,
+.ql-container.ql-snow {
+  background-color: hsl(var(--background)) !important;
+  border: 2px solid hsl(var(--border)) !important;
+  opacity: 1 !important;
+}
+
+.ql-editor {
+  background-color: hsl(var(--background)) !important;
+  color: hsl(var(--foreground)) !important;
+  min-height: 200px;
+  opacity: 1 !important;
+}
+
+.dark .ql-toolbar,
+.dark .ql-toolbar.ql-snow {
+  background-color: hsl(var(--card)) !important;
+  border: 2px solid hsl(var(--border)) !important;
+  opacity: 1 !important;
+}
+
+.dark .ql-container,
+.dark .ql-container.ql-snow {
+  background-color: hsl(var(--background)) !important;
+  border: 2px solid hsl(var(--border)) !important;
+  opacity: 1 !important;
+}
+
+.dark .ql-editor {
+  background-color: hsl(var(--background)) !important;
+  color: hsl(var(--foreground)) !important;
+  opacity: 1 !important;
+}
+
+.dark .ql-stroke {
+  stroke: hsl(var(--foreground)) !important;
+}
+
+.dark .ql-fill {
+  fill: hsl(var(--foreground)) !important;
+}
+
+.dark .ql-picker-label {
+  color: hsl(var(--foreground)) !important;
+}
+
+.dark .ql-picker-options {
+  background-color: hsl(var(--card)) !important;
+  border: 2px solid hsl(var(--border)) !important;
+  opacity: 1 !important;
+}
+
+.dark .ql-picker-item {
+  color: hsl(var(--foreground)) !important;
+}
+
+.dark .ql-picker-item:hover {
+  color: hsl(var(--primary)) !important;
+}
+
+/* ============================================
+   CARD & CONTAINER BACKGROUNDS
+   ============================================ */
+
+[data-radix-card],
+.card {
+  background-color: hsl(var(--card)) !important;
+  opacity: 1 !important;
+}
+
+[data-radix-scroll-area-viewport] {
+  background-color: transparent;
+}
+
+.bg-background {
+  background-color: hsl(var(--background)) !important;
+  opacity: 1 !important;
+}
+
+.bg-card {
+  background-color: hsl(var(--card)) !important;
+  opacity: 1 !important;
+}
+
+.bg-muted {
+  background-color: hsl(var(--muted)) !important;
+  opacity: 1 !important;
+}
+
+.bg-popover {
+  background-color: hsl(var(--popover)) !important;
+  opacity: 1 !important;
+}
+
+/* Remove all opacity and backdrop-blur utilities */
+.bg-card\/50,
+.bg-card\/60,
+.bg-card\/70,
+.bg-card\/80,
+.bg-card\/90,
+.bg-background\/50,
+.bg-background\/60,
+.bg-background\/70,
+.bg-background\/80,
+.bg-background\/90,
+.bg-popover\/50,
+.bg-popover\/60,
+.bg-popover\/70,
+.bg-popover\/80,
+.bg-popover\/90 {
+  background-color: hsl(var(--card)) !important;
+  opacity: 1 !important;
+}
+
+.backdrop-blur-sm,
+.backdrop-blur,
+.backdrop-blur-md,
+.backdrop-blur-lg,
+.backdrop-blur-xl {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* ============================================
+   TABS & NAVIGATION
+   ============================================ */
+
+[data-radix-tabs-content] {
+  background-color: transparent;
+}
+
+label {
+  color: hsl(var(--foreground));
+  opacity: 1 !important;
+}
+
+button[data-radix-collection-item] {
+  background-color: transparent;
+}
+
+button[data-radix-collection-item]:hover {
+  background-color: hsl(var(--accent));
+}
+
+/* ============================================
+   FORM ELEMENT OVERRIDES
+   ============================================ */
+
+input[class*="border"],
+textarea[class*="border"],
+select[class*="border"] {
+  background-color: hsl(var(--background)) !important;
+  border: 2px solid hsl(var(--border)) !important;
+  opacity: 1 !important;
+}
+
+.dialog-content,
+.modal-content,
+[data-dialog-content],
+[data-modal-content] {
+  background-color: hsl(var(--card)) !important;
+  opacity: 1 !important;
+}
+
+/* ============================================
+   CHAT & THREAD INPUT AREAS
+   ============================================ */
+
+.chat-input,
+.thread-input,
+.reply-input {
+  background-color: hsl(var(--background)) !important;
+  border: 2px solid hsl(var(--border)) !important;
+  opacity: 1 !important;
+}
+
+[data-message-input],
+[data-reply-input],
+[data-thread-input] {
+  background-color: hsl(var(--background)) !important;
+  border: 2px solid hsl(var(--border)) !important;
+  opacity: 1 !important;
+}
+
+/* ============================================
+   COMMAND PALETTE
+   ============================================ */
+
+[cmdk-root] {
+  background-color: hsl(var(--popover)) !important;
+  opacity: 1 !important;
+}
+
+[cmdk-input] {
+  background-color: hsl(var(--background)) !important;
+  border: 2px solid hsl(var(--border)) !important;
+  opacity: 1 !important;
+}
+
+/* ============================================
+   FINAL CATCH-ALL OVERRIDES
+   ============================================ */
+
+[class*="bg-background"],
+[class*="bg-card"],
+[class*="bg-popover"] {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+form input,
+form textarea,
+form select,
+form button[type="submit"] {
+  opacity: 1 !important;
+}
+
+[role="dialog"] input,
+[role="dialog"] textarea,
+[role="dialog"] select,
+[role="alertdialog"] input,
+[role="alertdialog"] textarea,
+[role="alertdialog"] select {
+  background-color: hsl(var(--background)) !important;
+  border: 2px solid hsl(var(--border)) !important;
+  opacity: 1 !important;
+}
+
+.editor-container,
+.content-editor,
+.html-editor,
+.markdown-editor {
+  background-color: hsl(var(--background)) !important;
+  border: 2px solid hsl(var(--border)) !important;
+  opacity: 1 !important;
+}
+
+.preview-container,
+.content-preview {
+  background-color: hsl(var(--background)) !important;
+  opacity: 1 !important;
+}
+
+/* ============================================
+   SPECIFIC COMPONENT FIXES
+   ============================================ */
+
+.admin-html-editor input,
+.admin-html-editor textarea,
+.admin-html-editor select {
+  background-color: hsl(var(--background)) !important;
+  border: 2px solid hsl(var(--border)) !important;
+  opacity: 1 !important;
+}
+
+.admin-guide-editor input,
+.admin-guide-editor textarea,
+.admin-guide-editor select {
+  background-color: hsl(var(--background)) !important;
+  border: 2px solid hsl(var(--border)) !important;
+  opacity: 1 !important;
+}
+
+.chat-modal input,
+.chat-modal textarea,
+.thread-modal input,
+.thread-modal textarea {
+  background-color: hsl(var(--background)) !important;
+  border: 2px solid hsl(var(--border)) !important;
+  opacity: 1 !important;
+}
+
+[data-shadcn-ui] input,
+[data-shadcn-ui] textarea,
+[data-shadcn-ui] select {
+  background-color: hsl(var(--background)) !important;
+  border: 2px solid hsl(var(--border)) !important;
+  opacity: 1 !important;
+}
+
+/* ============================================
+   PROFILE & NAME DIALOG FIXES
+   ============================================ */
+
+[data-profile-dialog] input,
+[data-profile-dialog] select,
+[data-name-dialog] input,
+[data-profile-setup-dialog] input,
+[data-profile-setup-dialog] select,
+[data-change-name-dialog] input {
+  background-color: hsl(var(--background)) !important;
+  border: 2px solid hsl(var(--border)) !important;
+  opacity: 1 !important;
+}
+
+[data-thread-dialog] input,
+[data-thread-dialog] textarea {
+  background-color: hsl(var(--background)) !important;
+  border: 2px solid hsl(var(--border)) !important;
+  opacity: 1 !important;
+}
+
+.opacity-100 {
+  opacity: 1 !important;
+}
+
+[class*="bg-transparent"] input,
+[class*="bg-transparent"] textarea,
+[class*="bg-transparent"] select {
+  background-color: hsl(var(--background)) !important;
+  border: 2px solid hsl(var(--border)) !important;
+}
+
+/* ============================================
+   LANGUAGE SELECTOR - FULLY OPAQUE
+   ============================================ */
+
+[data-radix-dropdown-menu-content].language-selector,
+.language-selector [data-radix-dropdown-menu-content] {
+  background-color: hsl(var(--popover)) !important;
+  opacity: 1 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 2px solid hsl(var(--border)) !important;
+}
+
+.language-selector [data-radix-dropdown-menu-item] {
+  opacity: 1 !important;
+}
+
+/* ============================================
+   DARK MODE SPECIFIC ENHANCEMENTS
+   ============================================ */
+
+.dark input,
+.dark textarea,
+.dark select {
+  background-color: hsl(var(--background)) !important;
+  color: hsl(var(--foreground)) !important;
+  border: 2px solid hsl(var(--border)) !important;
+}
+
+.dark [role="dialog"],
+.dark [role="alertdialog"] {
+  background-color: hsl(var(--card)) !important;
+  border: 2px solid hsl(var(--border)) !important;
+}
+
+.dark [data-radix-dialog-overlay],
+.dark [data-radix-alert-dialog-overlay] {
+  background-color: rgba(0, 0, 0, 0.98) !important;
+}
+
+.dark [role="menu"],
+.dark [data-radix-dropdown-menu-content],
+.dark [data-radix-select-content] {
+  background-color: hsl(var(--popover)) !important;
+  opacity: 1 !important;
+  border: 2px solid hsl(var(--border)) !important;
+}
+
+.dark header {
+  background-color: hsl(var(--card)) !important;
+  opacity: 1 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* ============================================
+   LIGHT MODE SPECIFIC ENHANCEMENTS
+   ============================================ */
+
+:root:not(.dark) input,
+:root:not(.dark) textarea,
+:root:not(.dark) select {
+  background-color: hsl(var(--background)) !important;
+  color: hsl(var(--foreground)) !important;
+  border: 2px solid hsl(var(--border)) !important;
+}
+
+:root:not(.dark) [role="dialog"],
+:root:not(.dark) [role="alertdialog"] {
+  background-color: hsl(var(--card)) !important;
+  border: 2px solid hsl(var(--border)) !important;
+}
+
+:root:not(.dark) [role="menu"],
+:root:not(.dark) [data-radix-dropdown-menu-content],
+:root:not(.dark) [data-radix-select-content] {
+  background-color: hsl(var(--popover)) !important;
+  opacity: 1 !important;
+  border: 2px solid hsl(var(--border)) !important;
+}
+
+:root:not(.dark) header {
+  background-color: hsl(var(--card)) !important;
+  opacity: 1 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* ============================================
+   ADDITIONAL COMPREHENSIVE FIXES
+   ============================================ */
+
+[data-radix-portal] {
+  z-index: 9999;
+}
+
+[data-radix-portal] [role="dialog"],
+[data-radix-portal] [role="alertdialog"],
+[data-radix-portal] [role="menu"] {
+  background-color: hsl(var(--card)) !important;
+  opacity: 1 !important;
+}
+
+[data-radix-select-value] {
+  opacity: 1 !important;
+}
+
+button {
+  opacity: 1 !important;
+}
+
+button:disabled {
+  opacity: 0.5 !important;
+}
+
+p, span, div, h1, h2, h3, h4, h5, h6 {
+  opacity: 1 !important;
+}
+
+/* ============================================
+   SHEET COMPONENT - FULLY OPAQUE
+   ============================================ */
+
+[data-radix-sheet-overlay] {
+  background-color: rgba(0, 0, 0, 0.95) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+[data-radix-sheet-content] {
+  background-color: hsl(var(--card)) !important;
+  opacity: 1 !important;
+  border: 2px solid hsl(var(--border)) !important;
+}
+
+/* ============================================
+   PROSE & CONTENT RENDERING
+   ============================================ */
+
+.prose img {
+  @apply rounded-md;
+}
+
+@media (min-width: 475px) {
+  .xs\:inline {
+    display: inline;
+  }
+}
+
+@media (max-width: 1023px) {
+  button {
+    min-height: 36px;
+    min-width: 36px;
+  }
+}
+
+[role="tablist"] button {
+  white-space: nowrap;
+}
